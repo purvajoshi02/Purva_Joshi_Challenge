@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Credit Risk &amp; Default Prediction Report</title>
+<style>
+  :root{
+    --ink:#20262f;
+    --sub:#8a94a3;
+    --card-bg:#ffffff;
+    --page-bg:#f5f6f8;
+    --accent-red:#e75d86;
+    --accent-blue:#5887d7;
+    --accent-yellow:#f0b840;
+    --accent-teal:#3fb8a6;
+    --border:#e9ebef;
+    --stat-bg:#f6f7f9;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    padding:28px 40px 50px;
+  }
+  .wrap{max-width:1320px;margin:0 auto;}
+
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:22px;
+  }
+  header h1{
+    font-size:26px;
+    font-weight:800;
+    margin:0 0 4px 0;
+    letter-spacing:-0.3px;
+  }
+  header .subtitle{
+    font-size:13px;
+    color:var(--sub);
+  }
+  .meta{
+    text-align:right;
+    font-size:12.5px;
+    color:var(--sub);
+    line-height:1.7;
+  }
+  .meta b{color:var(--ink); font-weight:700;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+
+  .card{
+    background:var(--card-bg);
+    border-radius:10px;
+    border-left:4px solid var(--accent-red);
+    box-shadow:0 1px 3px rgba(20,25,40,0.06), 0 1px 2px rgba(20,25,40,0.04);
+    padding:18px 20px 16px;
+  }
+  .card h2{
+    font-size:14.5px;
+    font-weight:700;
+    margin:0 0 2px 0;
+  }
+  .card .card-sub{
+    font-size:11px;
+    color:var(--sub);
+    margin-bottom:12px;
+  }
+
+  /* Key Risk Metrics */
+  .stat-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .stat-box{
+    background:var(--stat-bg);
+    border-radius:8px;
+    padding:12px 12px 10px;
+  }
+  .stat-label{
+    font-size:9.5px;
+    letter-spacing:0.4px;
+    color:var(--sub);
+    font-weight:700;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .stat-row{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+  }
+  .stat-value{
+    font-size:19px;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .stat-delta{
+    font-size:11px;
+    font-weight:700;
+    color:var(--accent-red);
+  }
+
+  .chart-svg{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+
+  /* legend */
+  .legend{
+    display:flex;
+    gap:14px;
+    font-size:10.5px;
+    color:var(--sub);
+    margin-bottom:4px;
+  }
+  .legend span{display:inline-flex; align-items:center; gap:5px;}
+  .legend i{
+    width:9px;height:9px;border-radius:2px;display:inline-block;
+  }
+  .legend .line{
+    width:14px;height:2px;border-radius:0;
+  }
+  .legend svg{flex-shrink:0;}
+
+  /* gauge card */
+  .gauge-value{
+    text-align:center;
+    font-size:34px;
+    font-weight:800;
+    margin-top:-38px;
+  }
+  .gauge-caption{
+    text-align:center;
+    font-size:11px;
+    color:var(--sub);
+    margin-top:2px;
+  }
+  .gauge-status{
+    color:#c23759;
+    font-weight:700;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Credit Risk &amp; Default Prediction Report</h1>
+      <div class="subtitle">Portfolio risk analytics &nbsp;&middot;&nbsp; Current vs. AI-Predicted (FY2025) &nbsp;&middot;&nbsp; Confidential</div>
+    </div>
+    <div class="meta">
+      <div><b>As of:</b> Q4 2025</div>
+      <div><b>Model:</b> PD / LGD v3.2</div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- Card 1: Key Risk Metrics -->
+    <div class="card">
+      <h2>Key Risk Metrics</h2>
+      <div class="card-sub">Current &rarr; Predicted</div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">AVG PORTFOLIO PD</div>
+          <div class="stat-row"><span class="stat-value">2.5%</span><span class="stat-delta">&#9650; 2.8%</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">EXPECTED LOSS (EL)</div>
+          <div class="stat-row"><span class="stat-value">$1.2M</span><span class="stat-delta">&#9650; $1.4M</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">HIGH-RISK CUSTOMERS</div>
+          <div class="stat-row"><span class="stat-value">15%</span><span class="stat-delta">&#9650; 17%</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">TOTAL EXPOSURE</div>
+          <div class="stat-row"><span class="stat-value">$84.0M</span><span class="stat-delta">&#9650; $86.3M</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">NPL RATIO</div>
+          <div class="stat-row"><span class="stat-value">3.1%</span><span class="stat-delta">&#9650; 3.6%</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">RECOVERY RATE</div>
+          <div class="stat-row"><span class="stat-value">41%</span><span class="stat-delta" style="color:var(--accent-teal)">&#9650; 43%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: PD Trend -->
+    <div class="card">
+      <h2>Probability of Default Trend</h2>
+      <div class="card-sub">Portfolio average, % (2021&ndash;2025)</div>
+      <div class="legend">
+        <span><svg width="20" height="10" viewBox="0 0 20 10"><line x1="1" y1="5" x2="19" y2="5" stroke="#4e7fd1" stroke-width="2"/><circle cx="10" cy="5" r="2.5" fill="#4e7fd1"/></svg>Actual</span>
+        <span><svg width="20" height="10" viewBox="0 0 20 10"><line x1="1" y1="5" x2="19" y2="5" stroke="#e0527c" stroke-width="2" stroke-dasharray="3,2"/><circle cx="10" cy="5" r="2.5" fill="#e0527c"/></svg>Predicted</span>
+        <span><svg width="20" height="10" viewBox="0 0 20 10"><line x1="1" y1="5" x2="19" y2="5" stroke="#aab2bd" stroke-width="2"/><rect x="7.5" y="2.5" width="5" height="5" fill="#aab2bd"/></svg>Industry</span>
+      </div>
+
+    <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <defs>
+        <linearGradient id="pdAreaFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4e7fd1" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#4e7fd1" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      <text x="24" y="149.0" font-size="8" fill="#8a94a3" text-anchor="end">2.2</text><text x="24" y="103.7" font-size="8" fill="#8a94a3" text-anchor="end">2.4</text><text x="24" y="58.3" font-size="8" fill="#8a94a3" text-anchor="end">2.6</text><text x="24" y="13.0" font-size="8" fill="#8a94a3" text-anchor="end">2.8</text>
+      <line x1="30" y1="10" x2="30" y2="146" stroke="#dfe2e8" stroke-width="1"/>
+      <line x1="30" y1="146" x2="290" y2="146" stroke="#dfe2e8" stroke-width="1"/>
+      <polygon points="30.0,146.0 95.0,112.0 160.0,89.3 225.0,66.7 290.0,50.8 290.0,146.0" fill="url(#pdAreaFill)"/>
+      <polyline points="30.0,78.0 95.0,66.7 160.0,78.0 225.0,55.3 290.0,44.0" fill="none" stroke="#aab2bd" stroke-width="1.8"/>
+      <rect x="27.5" y="75.5" width="5" height="5" fill="#aab2bd"/><rect x="92.5" y="64.2" width="5" height="5" fill="#aab2bd"/><rect x="157.5" y="75.5" width="5" height="5" fill="#aab2bd"/><rect x="222.5" y="52.8" width="5" height="5" fill="#aab2bd"/><rect x="287.5" y="41.5" width="5" height="5" fill="#aab2bd"/>
+      <polyline points="30.0,134.7 95.0,100.7 160.0,66.7 225.0,37.2 290.0,14.5" fill="none" stroke="#e0527c" stroke-width="2" stroke-dasharray="5,3"/>
+      <circle cx="30.0" cy="134.7" r="2.5" fill="#e0527c"/><circle cx="95.0" cy="100.7" r="2.5" fill="#e0527c"/><circle cx="160.0" cy="66.7" r="2.5" fill="#e0527c"/><circle cx="225.0" cy="37.2" r="2.5" fill="#e0527c"/><circle cx="290.0" cy="14.5" r="2.5" fill="#e0527c"/>
+      <polyline points="30.0,146.0 95.0,112.0 160.0,89.3 225.0,66.7 290.0,50.8" fill="none" stroke="#4e7fd1" stroke-width="2"/>
+      <circle cx="30.0" cy="146.0" r="2.5" fill="#4e7fd1"/><circle cx="95.0" cy="112.0" r="2.5" fill="#4e7fd1"/><circle cx="160.0" cy="89.3" r="2.5" fill="#4e7fd1"/><circle cx="225.0" cy="66.7" r="2.5" fill="#4e7fd1"/><circle cx="290.0" cy="50.8" r="2.5" fill="#4e7fd1"/>
+      <text x="30.0" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">2021</text><text x="95.0" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">2022</text><text x="160.0" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">2023</text><text x="225.0" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">2024</text><text x="290.0" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">2025</text>
+    </svg>
+
+    </div>
+
+    <!-- Card 3: PD Distribution by Segment -->
+    <div class="card">
+      <h2>PD Distribution by Segment</h2>
+      <div class="card-sub">Current vs. predicted, % default</div>
+      <div class="legend">
+        <span><i style="background:#4e7fd1"></i>Current</span>
+        <span><i style="background:#e0527c"></i>Predicted</span>
+      </div>
+      
+    <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <line x1="24" y1="146.0" x2="290" y2="146.0" stroke="#eef0f3" stroke-width="1"/><text x="18" y="149.0" font-size="8" fill="#8a94a3" text-anchor="end">0</text><line x1="24" y1="112.0" x2="290" y2="112.0" stroke="#eef0f3" stroke-width="1"/><text x="18" y="115.0" font-size="8" fill="#8a94a3" text-anchor="end">1</text><line x1="24" y1="78.0" x2="290" y2="78.0" stroke="#eef0f3" stroke-width="1"/><text x="18" y="81.0" font-size="8" fill="#8a94a3" text-anchor="end">2</text><line x1="24" y1="44.0" x2="290" y2="44.0" stroke="#eef0f3" stroke-width="1"/><text x="18" y="47.0" font-size="8" fill="#8a94a3" text-anchor="end">3</text><line x1="24" y1="10.0" x2="290" y2="10.0" stroke="#eef0f3" stroke-width="1"/><text x="18" y="13.0" font-size="8" fill="#8a94a3" text-anchor="end">4</text>
+      <rect x="34.0" y="84.8" width="21.3" height="61.2" fill="#4e7fd1" rx="1.5"/><rect x="59.2" y="74.6" width="21.3" height="71.4" fill="#e0527c" rx="1.5"/><rect x="100.5" y="44.0" width="21.3" height="102.0" fill="#4e7fd1" rx="1.5"/><rect x="125.7" y="33.8" width="21.3" height="112.2" fill="#e0527c" rx="1.5"/><rect x="167.0" y="78.0" width="21.3" height="68.0" fill="#4e7fd1" rx="1.5"/><rect x="192.2" y="67.8" width="21.3" height="78.2" fill="#e0527c" rx="1.5"/><rect x="233.5" y="108.6" width="21.3" height="37.4" fill="#4e7fd1" rx="1.5"/><rect x="258.7" y="98.4" width="21.3" height="47.6" fill="#e0527c" rx="1.5"/>
+      <text x="57.2" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">Retail</text><text x="123.8" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">SME</text><text x="190.2" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">Corporate</text><text x="256.8" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">Mortgage</text>
+    </svg>
+    
+    </div>
+
+    <!-- Card 4: Risk Exposure Matrix -->
+    <div class="card">
+      <h2>Risk Exposure Matrix</h2>
+      <div class="card-sub">Exposure by segment &amp; risk category</div>
+      
+    <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <line x1="26" y1="146.0" x2="290" y2="146.0" stroke="#eef0f3" stroke-width="1"/><text x="20" y="149.0" font-size="8" fill="#8a94a3" text-anchor="end">0</text><line x1="26" y1="100.7" x2="290" y2="100.7" stroke="#eef0f3" stroke-width="1"/><text x="20" y="103.7" font-size="8" fill="#8a94a3" text-anchor="end">100</text><line x1="26" y1="55.3" x2="290" y2="55.3" stroke="#eef0f3" stroke-width="1"/><text x="20" y="58.3" font-size="8" fill="#8a94a3" text-anchor="end">200</text><line x1="26" y1="10.0" x2="290" y2="10.0" stroke="#eef0f3" stroke-width="1"/><text x="20" y="13.0" font-size="8" fill="#8a94a3" text-anchor="end">300</text>
+      <text x="9" y="78" font-size="8" fill="#8a94a3" text-anchor="middle" transform="rotate(-90 9 78)">Exposure ($M)</text>
+      <rect x="50.2" y="105.2" width="39.6" height="40.8" fill="#4e7fd1"/><rect x="50.2" y="78.0" width="39.6" height="27.2" fill="#e0527c"/><rect x="50.2" y="28.1" width="39.6" height="49.9" fill="#f0b840"/><rect x="50.2" y="10.0" width="39.6" height="18.1" fill="#3fb8a6"/><rect x="138.2" y="121.1" width="39.6" height="24.9" fill="#4e7fd1"/><rect x="138.2" y="89.4" width="39.6" height="31.7" fill="#e0527c"/><rect x="138.2" y="48.6" width="39.6" height="40.8" fill="#f0b840"/><rect x="138.2" y="32.7" width="39.6" height="15.9" fill="#3fb8a6"/><rect x="226.2" y="139.2" width="39.6" height="6.8" fill="#4e7fd1"/><rect x="226.2" y="80.3" width="39.6" height="58.9" fill="#e0527c"/><rect x="226.2" y="55.4" width="39.6" height="24.9" fill="#f0b840"/><rect x="226.2" y="48.6" width="39.6" height="6.8" fill="#3fb8a6"/>
+      <text x="70.0" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">Low</text><text x="158.0" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">Medium</text><text x="246.0" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">High</text>
+      <rect x="192" y="8" width="7" height="7" fill="#4e7fd1"/><text x="202" y="14.5" font-size="8" fill="#4a5566">Retail</text>
+      <rect x="240" y="8" width="7" height="7" fill="#f0b840"/><text x="250" y="14.5" font-size="8" fill="#4a5566">Corporate</text>
+      <rect x="192" y="21" width="7" height="7" fill="#e0527c"/><text x="202" y="27.5" font-size="8" fill="#4a5566">SME</text>
+      <rect x="240" y="21" width="7" height="7" fill="#3fb8a6"/><text x="250" y="27.5" font-size="8" fill="#4a5566">Mortgage</text>
+    </svg>
+    
+    </div>
+
+    <!-- Card 5: Gauge -->
+    <div class="card">
+      <h2>Overall Portfolio Risk Score</h2>
+      <div class="card-sub">0 = low risk, 100 = high risk &nbsp;&middot;&nbsp; <span class="gauge-status">Elevated</span></div>
+      
+    <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <path d="M 50.0 150.0 A 100 100 0 0 1 119.1 54.9 L 125.9 75.8 A 78 78 0 0 0 72.0 150.0 Z" fill="#3fb8a6"/>
+      <path d="M 119.1 54.9 A 100 100 0 0 1 208.8 69.1 L 195.8 86.9 A 78 78 0 0 0 125.9 75.8 Z" fill="#f0b840"/>
+      <path d="M 208.8 69.1 A 100 100 0 0 1 250.0 150.0 L 228.0 150.0 A 78 78 0 0 0 195.8 86.9 Z" fill="#e0527c"/>
+      <text x="55" y="160" font-size="10" fill="#3fb8a6" font-weight="600">Low</text>
+      <text x="230" y="160" font-size="10" fill="#e0527c" font-weight="600" text-anchor="end">High</text>
+      <line x1="150" y1="150" x2="195.5" y2="78.2" stroke="#333c4a" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="195.5" cy="78.2" r="6" fill="#ffffff" stroke="#333c4a" stroke-width="3"/>
+      <circle cx="150" cy="150" r="6" fill="#333c4a"/>
+    </svg>
+    
+      <div class="gauge-value">68</div>
+      <div class="gauge-caption">Risk Score / 100</div>
+    </div>
+
+    <!-- Card 6: LGD -->
+    <div class="card">
+      <h2>Loss Given Default (LGD)</h2>
+      <div class="card-sub">By product, %</div>
+      
+    <svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <line x1="76.0" y1="8" x2="76.0" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="76.0" y="182" font-size="7.5" fill="#8a94a3" text-anchor="middle">0</text><line x1="99.8" y1="8" x2="99.8" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="99.8" y="182" font-size="7.5" fill="#8a94a3" text-anchor="middle">10</text><line x1="123.5" y1="8" x2="123.5" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="123.5" y="182" font-size="7.5" fill="#8a94a3" text-anchor="middle">20</text><line x1="147.2" y1="8" x2="147.2" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="147.2" y="182" font-size="7.5" fill="#8a94a3" text-anchor="middle">30</text><line x1="171.0" y1="8" x2="171.0" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="171.0" y="182" font-size="7.5" fill="#8a94a3" text-anchor="middle">40</text><line x1="194.8" y1="8" x2="194.8" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="194.8" y="182" font-size="7.5" fill="#8a94a3" text-anchor="middle">50</text><line x1="218.5" y1="8" x2="218.5" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="218.5" y="182" font-size="7.5" fill="#8a94a3" text-anchor="middle">60</text><line x1="242.2" y1="8" x2="242.2" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="242.2" y="182" font-size="7.5" fill="#8a94a3" text-anchor="middle">70</text><line x1="266.0" y1="8" x2="266.0" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="266.0" y="182" font-size="7.5" fill="#8a94a3" text-anchor="middle">80</text>
+      <text x="68" y="27.2" font-size="8.5" fill="#4a5566" text-anchor="end">Credit Card</text><rect x="76" y="15.3" width="161.5" height="17.8" fill="#e0527c" rx="2"/><text x="242.5" y="27.2" font-size="8.5" fill="#333c4a" font-weight="600">68%</text><text x="68" y="59.6" font-size="8.5" fill="#4a5566" text-anchor="end">Personal Loan</text><rect x="76" y="47.7" width="130.6" height="17.8" fill="#f0b840" rx="2"/><text x="211.6" y="59.6" font-size="8.5" fill="#333c4a" font-weight="600">55%</text><text x="68" y="92.0" font-size="8.5" fill="#4a5566" text-anchor="end">Auto</text><rect x="76" y="80.1" width="106.9" height="17.8" fill="#f0b840" rx="2"/><text x="187.9" y="92.0" font-size="8.5" fill="#333c4a" font-weight="600">45%</text><text x="68" y="124.4" font-size="8.5" fill="#4a5566" text-anchor="end">SME Loan</text><rect x="76" y="112.5" width="90.2" height="17.8" fill="#3fb8a6" rx="2"/><text x="171.2" y="124.4" font-size="8.5" fill="#333c4a" font-weight="600">38%</text><text x="68" y="156.8" font-size="8.5" fill="#4a5566" text-anchor="end">Mortgage</text><rect x="76" y="144.9" width="52.3" height="17.8" fill="#3fb8a6" rx="2"/><text x="133.2" y="156.8" font-size="8.5" fill="#333c4a" font-weight="600">22%</text>
+    </svg>
+    
+    </div>
+
+    <!-- Card 7: Vintage Default Curves -->
+    <div class="card">
+      <h2>Vintage Default Curves</h2>
+      <div class="card-sub">Cumulative default % by months on book</div>
+      
+    <svg viewBox="0 0 300 178" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <line x1="26" y1="146.0" x2="290" y2="146.0" stroke="#eef0f3" stroke-width="1"/><text x="20" y="149.0" font-size="8" fill="#8a94a3" text-anchor="end">0.0</text><line x1="26" y1="112.0" x2="290" y2="112.0" stroke="#eef0f3" stroke-width="1"/><text x="20" y="115.0" font-size="8" fill="#8a94a3" text-anchor="end">0.5</text><line x1="26" y1="78.0" x2="290" y2="78.0" stroke="#eef0f3" stroke-width="1"/><text x="20" y="81.0" font-size="8" fill="#8a94a3" text-anchor="end">1.0</text><line x1="26" y1="44.0" x2="290" y2="44.0" stroke="#eef0f3" stroke-width="1"/><text x="20" y="47.0" font-size="8" fill="#8a94a3" text-anchor="end">1.5</text><line x1="26" y1="10.0" x2="290" y2="10.0" stroke="#eef0f3" stroke-width="1"/><text x="20" y="13.0" font-size="8" fill="#8a94a3" text-anchor="end">2.0</text>
+      <rect x="55" y="8" width="14" height="2" fill="#3fb8a6"/><circle cx="62" cy="9" r="2.2" fill="#3fb8a6"/><text x="72" y="12" font-size="8" fill="#4a5566">2022</text>
+      <rect x="100" y="8" width="14" height="2" fill="#4e7fd1"/><circle cx="107" cy="9" r="2.2" fill="#4e7fd1"/><text x="117" y="12" font-size="8" fill="#4a5566">2023</text>
+      <rect x="145" y="8" width="14" height="2" fill="#ef8a9e"/><circle cx="152" cy="9" r="2.2" fill="#ef8a9e"/><text x="162" y="12" font-size="8" fill="#4a5566">2024</text>
+      <rect x="190" y="8" width="14" height="2" fill="#e0527c"/><circle cx="197" cy="9" r="2.2" fill="#e0527c"/><text x="207" y="12" font-size="8" fill="#4a5566">2025E</text>
+      <polyline points="26.0,146.0 36.6,139.2 47.1,133.1 57.7,127.5 68.2,122.5 78.8,117.9 89.4,113.8 99.9,110.1 110.5,106.7 121.0,103.6 131.6,100.9 142.2,98.4 152.7,96.1 163.3,94.1 173.8,92.2 184.4,90.5 195.0,89.0 205.5,87.6 216.1,86.4 226.6,85.3 237.2,84.3 247.8,83.3 258.3,82.5 268.9,81.8 279.4,81.1 290.0,80.5" fill="none" stroke="#3fb8a6" stroke-width="2"/>
+      <circle cx="26.0" cy="146.0" r="2.3" fill="#3fb8a6"/><circle cx="68.2" cy="122.5" r="2.3" fill="#3fb8a6"/><circle cx="110.5" cy="106.7" r="2.3" fill="#3fb8a6"/><circle cx="152.7" cy="96.1" r="2.3" fill="#3fb8a6"/><circle cx="195.0" cy="89.0" r="2.3" fill="#3fb8a6"/><circle cx="237.2" cy="84.3" r="2.3" fill="#3fb8a6"/><circle cx="279.4" cy="81.1" r="2.3" fill="#3fb8a6"/>
+      <polyline points="26.0,146.0 36.6,136.4 47.1,127.9 57.7,120.2 68.2,113.3 78.8,107.2 89.4,101.6 99.9,96.7 110.5,92.3 121.0,88.3 131.6,84.8 142.2,81.6 152.7,78.7 163.3,76.2 173.8,73.9 184.4,71.8 195.0,70.0 205.5,68.3 216.1,66.9 226.6,65.6 237.2,64.4 247.8,63.3 258.3,62.4 268.9,61.5 279.4,60.8 290.0,60.1" fill="none" stroke="#4e7fd1" stroke-width="2"/>
+      <circle cx="26.0" cy="146.0" r="2.3" fill="#4e7fd1"/><circle cx="68.2" cy="113.3" r="2.3" fill="#4e7fd1"/><circle cx="110.5" cy="92.3" r="2.3" fill="#4e7fd1"/><circle cx="152.7" cy="78.7" r="2.3" fill="#4e7fd1"/><circle cx="195.0" cy="70.0" r="2.3" fill="#4e7fd1"/><circle cx="237.2" cy="64.4" r="2.3" fill="#4e7fd1"/><circle cx="279.4" cy="60.8" r="2.3" fill="#4e7fd1"/>
+      <polyline points="26.0,146.0 36.6,133.8 47.1,122.9 57.7,113.3 68.2,104.6 78.8,96.9 89.4,90.1 99.9,84.0 110.5,78.5 121.0,73.7 131.6,69.3 142.2,65.5 152.7,62.0 163.3,59.0 173.8,56.2 184.4,53.8 195.0,51.6 205.5,49.7 216.1,48.0 226.6,46.4 237.2,45.0 247.8,43.8 258.3,42.7 268.9,41.8 279.4,40.9 290.0,40.1" fill="none" stroke="#ef8a9e" stroke-width="2"/>
+      <circle cx="26.0" cy="146.0" r="2.3" fill="#ef8a9e"/><circle cx="68.2" cy="104.6" r="2.3" fill="#ef8a9e"/><circle cx="110.5" cy="78.5" r="2.3" fill="#ef8a9e"/><circle cx="152.7" cy="62.0" r="2.3" fill="#ef8a9e"/><circle cx="195.0" cy="51.6" r="2.3" fill="#ef8a9e"/><circle cx="237.2" cy="45.0" r="2.3" fill="#ef8a9e"/><circle cx="279.4" cy="40.9" r="2.3" fill="#ef8a9e"/>
+      <polyline points="26.0,146.0 36.6,131.4 47.1,118.4 57.7,106.9 68.2,96.7 78.8,87.7 89.4,79.7 99.9,72.6 110.5,66.3 121.0,60.7 131.6,55.7 142.2,51.3 152.7,47.4 163.3,43.9 173.8,40.9 184.4,38.2 195.0,35.7 205.5,33.6 216.1,31.7 226.6,30.0 237.2,28.5 247.8,27.2 258.3,26.0 268.9,25.0 279.4,24.1 290.0,23.2" fill="none" stroke="#e0527c" stroke-width="2"/>
+      <circle cx="26.0" cy="146.0" r="2.3" fill="#e0527c"/><circle cx="68.2" cy="96.7" r="2.3" fill="#e0527c"/><circle cx="110.5" cy="66.3" r="2.3" fill="#e0527c"/><circle cx="152.7" cy="47.4" r="2.3" fill="#e0527c"/><circle cx="195.0" cy="35.7" r="2.3" fill="#e0527c"/><circle cx="237.2" cy="28.5" r="2.3" fill="#e0527c"/><circle cx="279.4" cy="24.1" r="2.3" fill="#e0527c"/>
+      <text x="26.0" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">0</text><text x="78.8" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">5</text><text x="131.6" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">10</text><text x="184.4" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">15</text><text x="237.2" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">20</text><text x="290.0" y="162" font-size="8" fill="#8a94a3" text-anchor="middle">25</text>
+      <text x="158" y="174" font-size="8" fill="#8a94a3" text-anchor="middle">Months on book</text>
+    </svg>
+    
+    </div>
+
+    <!-- Card 8: Top Risk Drivers -->
+    <div class="card">
+      <h2>Top Risk Drivers</h2>
+      <div class="card-sub">Model feature importance</div>
+      
+    <svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <line x1="74.0" y1="8" x2="74.0" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="74.0" y="182" font-size="7" fill="#8a94a3" text-anchor="middle">0.00</text><line x1="106.0" y1="8" x2="106.0" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="106.0" y="182" font-size="7" fill="#8a94a3" text-anchor="middle">0.05</text><line x1="138.0" y1="8" x2="138.0" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="138.0" y="182" font-size="7" fill="#8a94a3" text-anchor="middle">0.10</text><line x1="170.0" y1="8" x2="170.0" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="170.0" y="182" font-size="7" fill="#8a94a3" text-anchor="middle">0.15</text><line x1="202.0" y1="8" x2="202.0" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="202.0" y="182" font-size="7" fill="#8a94a3" text-anchor="middle">0.20</text><line x1="234.0" y1="8" x2="234.0" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="234.0" y="182" font-size="7" fill="#8a94a3" text-anchor="middle">0.25</text><line x1="266.0" y1="8" x2="266.0" y2="170" stroke="#f1f2f5" stroke-width="1"/><text x="266.0" y="182" font-size="7" fill="#8a94a3" text-anchor="middle">0.30</text>
+      <text x="66" y="24.5" font-size="8.5" fill="#4a5566" text-anchor="end">Utilization</text><rect x="74" y="14.1" width="172.8" height="14.9" fill="#4e7fd1" rx="2"/><text x="251.8" y="24.5" font-size="8.5" fill="#333c4a" font-weight="600">0.27</text><text x="66" y="51.5" font-size="8.5" fill="#4a5566" text-anchor="end">DTI ratio</text><rect x="74" y="41.1" width="134.4" height="14.9" fill="#4e7fd1" rx="2"/><text x="213.4" y="51.5" font-size="8.5" fill="#333c4a" font-weight="600">0.21</text><text x="66" y="78.5" font-size="8.5" fill="#4a5566" text-anchor="end">Delinq. 12m</text><rect x="74" y="68.1" width="115.2" height="14.9" fill="#4e7fd1" rx="2"/><text x="194.2" y="78.5" font-size="8.5" fill="#333c4a" font-weight="600">0.18</text><text x="66" y="105.5" font-size="8.5" fill="#4a5566" text-anchor="end">Credit age</text><rect x="74" y="95.1" width="83.2" height="14.9" fill="#4e7fd1" rx="2"/><text x="162.2" y="105.5" font-size="8.5" fill="#333c4a" font-weight="600">0.13</text><text x="66" y="132.5" font-size="8.5" fill="#4a5566" text-anchor="end">Income</text><rect x="74" y="122.1" width="76.8" height="14.9" fill="#4e7fd1" rx="2"/><text x="155.8" y="132.5" font-size="8.5" fill="#333c4a" font-weight="600">0.12</text><text x="66" y="159.5" font-size="8.5" fill="#4a5566" text-anchor="end">Inquiries</text><rect x="74" y="149.1" width="57.6" height="14.9" fill="#4e7fd1" rx="2"/><text x="136.6" y="159.5" font-size="8.5" fill="#333c4a" font-weight="600">0.09</text>
+    </svg>
+    
+    </div>
+
+    <!-- Card 9: Default Rate by Region -->
+    <div class="card">
+      <h2>Default Rate by Region</h2>
+      <div class="card-sub">Actual vs. target threshold, %</div>
+      
+    <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <line x1="26" y1="156.0" x2="290" y2="156.0" stroke="#eef0f3" stroke-width="1"/><text x="20" y="159.0" font-size="8" fill="#8a94a3" text-anchor="end">0</text><line x1="26" y1="126.8" x2="290" y2="126.8" stroke="#eef0f3" stroke-width="1"/><text x="20" y="129.8" font-size="8" fill="#8a94a3" text-anchor="end">1</text><line x1="26" y1="97.6" x2="290" y2="97.6" stroke="#eef0f3" stroke-width="1"/><text x="20" y="100.6" font-size="8" fill="#8a94a3" text-anchor="end">2</text><line x1="26" y1="68.4" x2="290" y2="68.4" stroke="#eef0f3" stroke-width="1"/><text x="20" y="71.4" font-size="8" fill="#8a94a3" text-anchor="end">3</text><line x1="26" y1="39.2" x2="290" y2="39.2" stroke="#eef0f3" stroke-width="1"/><text x="20" y="42.2" font-size="8" fill="#8a94a3" text-anchor="end">4</text><line x1="26" y1="10.0" x2="290" y2="10.0" stroke="#eef0f3" stroke-width="1"/><text x="20" y="13.0" font-size="8" fill="#8a94a3" text-anchor="end">5</text>
+      <rect x="42.5" y="85.9" width="33.0" height="70.1" fill="#3fb8a6" rx="2"/><text x="59.0" y="80.9" font-size="8.5" fill="#333c4a" font-weight="600" text-anchor="middle">2.4%</text><rect x="108.5" y="71.3" width="33.0" height="84.7" fill="#3fb8a6" rx="2"/><text x="125.0" y="66.3" font-size="8.5" fill="#333c4a" font-weight="600" text-anchor="middle">2.9%</text><rect x="174.5" y="50.9" width="33.0" height="105.1" fill="#e0527c" rx="2"/><text x="191.0" y="45.9" font-size="8.5" fill="#333c4a" font-weight="600" text-anchor="middle">3.6%</text><rect x="240.5" y="33.4" width="33.0" height="122.6" fill="#e0527c" rx="2"/><text x="257.0" y="28.4" font-size="8.5" fill="#333c4a" font-weight="600" text-anchor="middle">4.2%</text>
+      <line x1="26" y1="68.4" x2="290" y2="68.4" stroke="#4a5566" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <text x="28" y="64.4" font-size="7.5" fill="#4a5566">Target 3.0%</text>
+      <text x="59.0" y="172" font-size="8" fill="#8a94a3" text-anchor="middle">NA</text><text x="125.0" y="172" font-size="8" fill="#8a94a3" text-anchor="middle">EMEA</text><text x="191.0" y="172" font-size="8" fill="#8a94a3" text-anchor="middle">APAC</text><text x="257.0" y="172" font-size="8" fill="#8a94a3" text-anchor="middle">LATAM</text>
+    </svg>
+    
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
